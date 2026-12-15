@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import TaskForm from './components/TaskForm'
+import TaskList from './components/TaskList'
 
 const STORAGE_KEY = 'kanban-mandiri-tasks'
 
@@ -30,31 +31,29 @@ function App() {
     setTasks((prevTasks) => [...prevTasks, newTask])
   }
 
+  const handleToggleTask = (id) => {
+    setTasks((prevTasks) =>
+      prevTasks.map((task) =>
+        task.id === id ? { ...task, completed: !task.completed } : task,
+      ),
+    )
+  }
+
+  const handleDeleteTask = (id) => {
+    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id))
+  }
+
   return (
     <main className="wadah">
       <h1>Papan Kanban Tugas Mandiri</h1>
 
       <TaskForm onAddTask={handleAddTask} />
 
-      <section className="kartu">
-        <h2>Daftar Tugas ({tasks.length})</h2>
-        {tasks.length === 0 ? (
-          <p className="kosong">Belum ada tugas tersimpan.</p>
-        ) : (
-          <ul className="daftar-tugas">
-            {tasks.map((task) => (
-              <li key={task.id} className="item-tugas">
-                <span className={`judul-tugas${task.completed ? ' selesai' : ''}`}>
-                  {task.title}
-                </span>
-                <span className={`badge badge-${task.priority}`}>
-                  {task.priority}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <TaskList
+        tasks={tasks}
+        onToggleTask={handleToggleTask}
+        onDeleteTask={handleDeleteTask}
+      />
     </main>
   )
 }
