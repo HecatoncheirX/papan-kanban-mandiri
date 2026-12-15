@@ -45,7 +45,7 @@ function App() {
 
   return (
     <main className="wadah">
-      <h1>Papan Kanban Tugas Mandiri</h1>
+     <h1>Papan Kanban Praktikum Web</h1>
 
       <TaskForm onAddTask={handleAddTask} />
 
