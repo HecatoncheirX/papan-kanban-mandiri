@@ -32,7 +32,7 @@ function App() {
 
   return (
     <main className="wadah">
-      <h1>Papan Kanban Tugas Mandiri</h1>
+      <h1>Manajemen Tugas Harian</h1>
 
       <TaskForm onAddTask={handleAddTask} />
 
